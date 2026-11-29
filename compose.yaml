@@ -1,0 +1,33 @@
+name: bastlirna-bot
+
+services:
+  bot:
+    image: bastlirna-bot:local
+    build: .
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /app/data
+      MODEL_BASE_URL: ${MODEL_BASE_URL:?Set MODEL_BASE_URL to your existing Ollama /v1 endpoint}
+      ALLOW_REMOTE_MODEL: ${ALLOW_REMOTE_MODEL:-true}
+    volumes:
+      - bot-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  bot-data:

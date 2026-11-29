@@ -1,0 +1,16 @@
+# Only application build inputs enter the image build context.
+**
+!Dockerfile
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.json
+!tsconfig.build.json
+!src/
+!src/**
+!prompts/
+!prompts/**
+!skills/
+!skills/**
+!scripts/
+!scripts/health-check.mjs

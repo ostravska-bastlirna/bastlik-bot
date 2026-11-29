@@ -1,0 +1,555 @@
+{
+  "list": {
+    "guid": "ce8s-5veq",
+    "title": "Anketa #1 meetupu Ostravské Bastlírny",
+    "slug": null,
+    "locked": false,
+    "backgroundSvg": null,
+    "owned": false,
+    "kind": "poll",
+    "createdAt": 1795559797279,
+    "lastEditedAt": 1795635171040
+  },
+  "questions": [
+    {
+      "id": "8dfffe35-671c-4f2d-aef3-7d0884177ee7",
+      "text": "Co tě na meetup přivedlo?",
+      "multi": true,
+      "closed": true,
+      "voters": 13,
+      "options": [
+        {
+          "id": "cae194ab-da97-4b56-9707-5922d260f517",
+          "text": "Komunita",
+          "count": 11,
+          "names": []
+        },
+        {
+          "id": "f46ace4a-806f-4e40-b089-6efb9087761b",
+          "text": "Možnost prezentace vlastního projektu",
+          "count": 3,
+          "names": []
+        },
+        {
+          "id": "8467240a-0ef6-4362-a93d-068477e92b6d",
+          "text": "Networking",
+          "count": 7,
+          "names": []
+        },
+        {
+          "id": "13eb3ab0-62ce-496c-addb-9adc1cedabda",
+          "text": "Hledám spolupracovníky na projekt",
+          "count": 1,
+          "names": []
+        },
+        {
+          "id": "207cb3e0-5456-4188-bed6-410bf1fef9b2",
+          "text": "Chci být součásti nějakého z projektů komunity",
+          "count": 7,
+          "names": []
+        },
+        {
+          "id": "9eed4b17-72e4-4f0d-9235-97950237ca40",
+          "text": "Neformální pokec u dýmky, piva nebo čaje",
+          "count": 10,
+          "names": []
+        },
+        {
+          "id": "4939c2aa-eb01-4d47-a7a6-63d52aa89bc5",
+          "text": "Deskovky",
+          "count": 2,
+          "names": []
+        },
+        {
+          "id": "76d3c29e-f4ee-4b48-850a-a98f4c3291f3",
+          "text": "Myšlenka Ostravského hackerspacu",
+          "count": 10,
+          "names": []
+        },
+        {
+          "id": "3b158085-5cee-41cb-baf1-7314f2887539",
+          "text": "Inspirace a získávání nových znalostí",
+          "count": 9,
+          "names": []
+        },
+        {
+          "id": "b8212b9e-890c-446c-88da-0ba088c36260",
+          "text": "Odborné přednášky",
+          "count": 4,
+          "names": []
+        },
+        {
+          "id": "a7023b5f-c069-4c98-b910-ab5a99d7610e",
+          "text": "Praktické workshopy",
+          "count": 6,
+          "names": []
+        },
+        {
+          "id": "69a656c8-f75b-4876-b864-d1ccb3ef9f41",
+          "text": "Posouvani limitu mozneho",
+          "count": 2,
+          "names": []
+        },
+        {
+          "id": "e6d2988d-a9c6-4ab2-93b9-bf24fb6411ea",
+          "text": "Jakub Vantuch",
+          "count": 3,
+          "names": []
+        }
+      ]
+    },
+    {
+      "id": "7f928ce8-edfc-4353-a8f6-70d30365d039",
+      "text": "Program příštího meetupu",
+      "multi": true,
+      "closed": true,
+      "voters": 11,
+      "options": [
+        {
+          "id": "5169089c-70f5-48f3-a7ef-8a8deea71d0a",
+          "text": "Vibecode battle - hodnocení publikem",
+          "count": 3,
+          "names": []
+        },
+        {
+          "id": "cf70dc4c-8bab-4957-b1ac-812eef3d0697",
+          "text": "Volná diskuze",
+          "count": 10,
+          "names": []
+        },
+        {
+          "id": "ac70b1d3-17d1-4bcf-aecf-eb17a3cf6d1f",
+          "text": "Quick wild card prezentace - kdokoliv se v den meetupu může přihlásit pro random rychlou prezentaci",
+          "count": 5,
+          "names": []
+        },
+        {
+          "id": "ed51384f-74c5-4f64-8845-839ff83a4392",
+          "text": "Praktický workshop",
+          "count": 2,
+          "names": []
+        }
+      ]
+    },
+    {
+      "id": "98ccf86e-227c-4f7b-89d5-e03139ab8aa4",
+      "text": "Prezentace na příští meetup",
+      "multi": true,
+      "closed": true,
+      "voters": 11,
+      "options": [
+        {
+          "id": "cd5ec80c-3e0a-472e-85d2-b45dae915673",
+          "text": "LoRa SOS síť pro seniory",
+          "count": 5,
+          "names": []
+        },
+        {
+          "id": "a6647eef-05f2-4a76-92b2-616b775ff4ee",
+          "text": "Komodo: self-hosted Docker deployment platform",
+          "count": 7,
+          "names": []
+        },
+        {
+          "id": "fa4a8654-56d8-4679-92e6-4378b6ae4653",
+          "text": "Pipeline pro generování CS2 highlights",
+          "count": 4,
+          "names": []
+        },
+        {
+          "id": "9d2392f6-1187-4ffb-a274-bd8f150f98b0",
+          "text": "NFC budík, který lze vypnout pouze NFC tagem mimo ložnici",
+          "count": 5,
+          "names": []
+        }
+      ]
+    },
+    {
+      "id": "c54a512e-8c4d-461b-ba46-a6cd312210b9",
+      "text": "Chtěl/a by ses aktivně zapojit do komunity?",
+      "multi": true,
+      "closed": true,
+      "voters": 9,
+      "options": [
+        {
+          "id": "c3c6d85f-dc8d-45a8-8ed9-6528e5adcde7",
+          "text": "Představit vlastní projekt",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "d872857c-4e21-4bc5-bcd2-df03d489652e",
+          "text": "Připravit přednášku nebo workshop",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "49d4daa0-b682-45cf-9da4-7c09b9a4b736",
+          "text": "Pomáhat s organizací",
+          "count": 4,
+          "names": []
+        },
+        {
+          "id": "ba8986c4-5607-4ab9-af16-e3cdd0154a0d",
+          "text": "Spolupracovat na projektech",
+          "count": 6,
+          "names": []
+        },
+        {
+          "id": "e0dc8ee8-6bf0-413a-90d5-e381660d3a36",
+          "text": "Zatím chci jen chodit na meetupy",
+          "count": 4,
+          "names": []
+        },
+        {
+          "id": "e5d450e8-de1e-416d-9bc5-1c7febcf5fc0",
+          "text": "Správa komunitní infrastruktury",
+          "count": 3,
+          "names": []
+        }
+      ]
+    },
+    {
+      "id": "4b335614-533e-4fd9-8420-09933c5c7f20",
+      "text": "Jaké technologie nebo obory tě nejvíce zajímají?",
+      "multi": true,
+      "closed": true,
+      "voters": 12,
+      "options": [
+        {
+          "id": "77b2235c-3b16-4fc7-86af-0892a8441b3f",
+          "text": "Linux",
+          "count": 9,
+          "names": []
+        },
+        {
+          "id": "f3b165cf-081c-4a92-8b4f-43b78a07ebe9",
+          "text": "AI",
+          "count": 10,
+          "names": []
+        },
+        {
+          "id": "4baca4c9-e628-46b4-ad67-ec2bdfb59ddf",
+          "text": "Elektronika",
+          "count": 9,
+          "names": []
+        },
+        {
+          "id": "059a4fb4-605e-4ee7-82c9-6e2d747ee434",
+          "text": "Embedded",
+          "count": 7,
+          "names": []
+        },
+        {
+          "id": "b37275d7-d404-4479-97d9-af054472662e",
+          "text": "Cybersecurity",
+          "count": 6,
+          "names": []
+        },
+        {
+          "id": "d3a30db5-6d25-489e-ab58-f0eed0bd9d73",
+          "text": "3D tisk",
+          "count": 8,
+          "names": []
+        },
+        {
+          "id": "39f3f243-dfa7-4da2-8fce-0cbed43c89e1",
+          "text": "Programování",
+          "count": 10,
+          "names": []
+        },
+        {
+          "id": "fbb1cd6e-85ef-45dd-a636-6b39a9ade2fe",
+          "text": "Vývoj aplikací",
+          "count": 8,
+          "names": []
+        },
+        {
+          "id": "f52f154e-ecd8-421f-852a-527c4d74e2cd",
+          "text": "DevOps",
+          "count": 7,
+          "names": []
+        },
+        {
+          "id": "0479c02d-0367-4fcd-b79f-011b17814eed",
+          "text": "Robotika",
+          "count": 6,
+          "names": []
+        },
+        {
+          "id": "7e59f1bd-f30e-49ea-949c-8e9ee9b4cc38",
+          "text": "věda a výzkum",
+          "count": 2,
+          "names": []
+        },
+        {
+          "id": "c61bec6c-d1fc-413a-92c3-d87d2f02e1b7",
+          "text": "Hudba",
+          "count": 2,
+          "names": []
+        }
+      ]
+    },
+    {
+      "id": "8ac91ba8-5736-4a3c-b4df-628e21bf6444",
+      "text": "Kam by se měla komunita dlouhodobě posunout?",
+      "multi": true,
+      "closed": true,
+      "voters": 11,
+      "options": [
+        {
+          "id": "ab067712-ff60-4c22-9e04-6cc3aec40576",
+          "text": "Pravidelné networkingové meetupy",
+          "count": 4,
+          "names": []
+        },
+        {
+          "id": "0900e344-cd20-4f75-8dcf-e6f693ff802e",
+          "text": "Odborné přednášky a workshopy",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "58ec291a-b42d-4c07-8258-efe206714d1f",
+          "text": "Společné projekty a hackathony",
+          "count": 9,
+          "names": []
+        },
+        {
+          "id": "04da344d-cf5c-4bfd-90ab-c5d8ebaec92b",
+          "text": "Vlastní makerspace / dílna",
+          "count": 10,
+          "names": []
+        },
+        {
+          "id": "5f9c7e72-9f03-4c18-bbe4-4201b6c0b72c",
+          "text": "Online komunita pro spolupráci",
+          "count": 7,
+          "names": []
+        },
+        {
+          "id": "e50bda79-9c95-43b0-a43b-77debeb30377",
+          "text": "Spolupráce s dalšími technologickými komunitami",
+          "count": 6,
+          "names": []
+        }
+      ]
+    },
+    {
+      "id": "1c5e6930-7ae8-4297-aaa5-a7d241df81e5",
+      "text": "Jaké funkce byste chtěli pro Discord bota Ostravské Bastlírny?",
+      "multi": true,
+      "closed": true,
+      "voters": 9,
+      "options": [
+        {
+          "id": "e55b53ba-e34c-478c-8446-e1537bfc17e6",
+          "text": "Upozornění na nadcházející meetupy",
+          "count": 3,
+          "names": []
+        },
+        {
+          "id": "3a5851d9-a76b-4674-8bb5-27363cdc85cc",
+          "text": "Přehled technologických akcí v okolí",
+          "count": 6,
+          "names": []
+        },
+        {
+          "id": "265ecf0c-be99-4d09-b3d8-b955ea76c13b",
+          "text": "Evidence komunitních projektů a hledání spolupracovníků",
+          "count": 1,
+          "names": []
+        },
+        {
+          "id": "e706a282-a7f1-400b-a2cd-fa35db14a25b",
+          "text": "Sdílení zajímavých technologických novinek",
+          "count": 4,
+          "names": []
+        },
+        {
+          "id": "58a74321-9d6d-4935-95cb-c7bb317d9553",
+          "text": "Automatické shrnutí meetupů a diskuzí",
+          "count": 1,
+          "names": []
+        },
+        {
+          "id": "3b73d2e8-1f10-467c-b2b6-c375fc028f48",
+          "text": "AI asistent s přístupem ke komunitní wiki",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "38b7aa3b-17ee-4ee6-92d7-29f62346842e",
+          "text": "Hledání členů podle znalostí a zájmů",
+          "count": 1,
+          "names": []
+        },
+        {
+          "id": "e259562e-ca5f-4f51-bc0a-ebfd2cc43ee0",
+          "text": "Hlasování a komunitní rozhodování",
+          "count": 3,
+          "names": []
+        },
+        {
+          "id": "8c181c82-58b4-481c-909e-5c6c8b7d57f6",
+          "text": "Discord bota nepotřebuji",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "8f0940cc-c05a-473d-aa1d-9fe38a88bd73",
+          "text": "Do budoucna bych ocenil Discord nepouzivat",
+          "count": 2,
+          "names": []
+        }
+      ]
+    },
+    {
+      "id": "edd57707-78bd-4b71-aeb8-1c12ce38b576",
+      "text": "Byli byste ochotni přispívat na rozvoj Bastlírny formou dobrovolného měsíčního členství?",
+      "multi": false,
+      "closed": true,
+      "voters": 7,
+      "options": [
+        {
+          "id": "5b15bb6f-e3b4-4177-898b-4729baa1f714",
+          "text": "Ano, do 100kč",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "ff46aa03-8a2b-48a7-abd5-94aeb7d23fba",
+          "text": "Ano, 100-250kč",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "c6c304bd-d26c-40b6-abd1-a394c6fbe0f5",
+          "text": "Ano, 250-500kč",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "18bf79ef-62c2-4fb7-ac4a-5f22244d0988",
+          "text": "Ano, více než 500kč",
+          "count": 3,
+          "names": []
+        },
+        {
+          "id": "c1819e2b-839a-4f15-9786-5fbbc58dc056",
+          "text": "Pouze pokud budu mít přístup do prostor bastlírny / komunitní VPS / wiki",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "090f4af4-3500-4391-b22a-5500286db56a",
+          "text": "Preferuji jednorázové dobrovolné příspěvky",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "db959bdb-73c2-4e9c-b673-172b5b01082a",
+          "text": "Raději přispěji svým časem a znalostmi",
+          "count": 3,
+          "names": []
+        },
+        {
+          "id": "2cc42bde-1e0c-43ad-be99-bf713ab56645",
+          "text": "Zatím ne",
+          "count": 0,
+          "names": []
+        },
+        {
+          "id": "92a87809-20ed-4df0-85ac-d45b8a2b9f7e",
+          "text": "klidně přispěju svým dílem za prostory",
+          "count": 1,
+          "names": []
+        }
+      ]
+    },
+    {
+      "id": "780648a2-7e74-444d-be80-b525cf2f3fcd",
+      "text": "Jaké komunitní zázemí bys využíval/a?",
+      "multi": true,
+      "closed": true,
+      "voters": 10,
+      "options": [
+        {
+          "id": "7a096897-b04f-47f3-96a7-9c202b3b8e9c",
+          "text": "Sdílený VPS a hosting aplikací",
+          "count": 5,
+          "names": []
+        },
+        {
+          "id": "106fef7c-de9a-43e4-abca-2f51fce62c25",
+          "text": "Sdílené self-hosted služby a AI",
+          "count": 7,
+          "names": []
+        },
+        {
+          "id": "1d79bfad-e6b5-49bf-9a47-37c96bf91415",
+          "text": "Hackerspace s přístupem 24/7 a pracovními stoly",
+          "count": 8,
+          "names": []
+        },
+        {
+          "id": "01f0d149-60da-444f-966c-0d1e73e5bd35",
+          "text": "3D tiskárny a prototypování",
+          "count": 8,
+          "names": []
+        },
+        {
+          "id": "7c04802b-801e-4ff1-9ddb-6db0e92becf8",
+          "text": "Elektrotechnická dílna (pájky, měřicí technika)",
+          "count": 6,
+          "names": []
+        },
+        {
+          "id": "e3806938-cd8c-421d-a041-671bc395ce98",
+          "text": "Mechanická dílna a nářadí",
+          "count": 6,
+          "names": []
+        },
+        {
+          "id": "f1b17495-2a24-4930-add2-b271208b6e41",
+          "text": "Zatím nemám zájem",
+          "count": 0,
+          "names": []
+        }
+      ]
+    },
+    {
+      "id": "203132c4-60da-4c60-9304-11b4c3ec5e57",
+      "text": "Q&A",
+      "multi": true,
+      "closed": true,
+      "voters": 6,
+      "options": [
+        {
+          "id": "9ba66ca8-72e2-4160-9cd8-5255b3653466",
+          "text": "Jaké společné projekty bychom mohli rozjet?",
+          "count": 6,
+          "names": []
+        },
+        {
+          "id": "5c4d3e81-9a79-4788-8a05-9f27e94c8831",
+          "text": "Jak můžeme Bastlírnu zlepšit?",
+          "count": 2,
+          "names": []
+        }
+      ]
+    }
+  ],
+  "voters": 13,
+  "role": "visitor",
+  "can": {
+    "vote": true,
+    "addOptions": true,
+    "addQuestions": true,
+    "close": true,
+    "manage": false,
+    "seeResults": true
+  },
+  "settings": null,
+  "frozen": false
+}
