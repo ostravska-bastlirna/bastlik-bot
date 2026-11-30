@@ -91,5 +91,43 @@ export const diagnosticCode = (error: unknown): string => {
   }
   return "UNEXPECTED_ERROR";
 };
+/**
+ * Safe Discord reason code: a numeric JSON error code from the REST API (for example 50001)
+ * or a discord.js error code (for example DisallowedIntents). Messages are never read.
+ */
+export const discordDiagnosticCode = (
+  error: unknown,
+): number | string | undefined => {
+  for (
+    let current = error, depth = 0;
+    depth < 4 && current instanceof Error;
+    depth++, current = current.cause
+  ) {
+    const code = "code" in current ? current.code : undefined;
+    if (
+      "discordCode" in current &&
+      typeof current.discordCode === "number" &&
+      Number.isInteger(current.discordCode) &&
+      current.discordCode >= 0 &&
+      current.discordCode <= 999999
+    )
+      return current.discordCode;
+    if (
+      current.name.startsWith("DiscordAPIError") &&
+      typeof code === "number" &&
+      Number.isInteger(code) &&
+      code >= 0 &&
+      code <= 999999
+    )
+      return code;
+    if (
+      typeof code === "string" &&
+      /^[A-Za-z]{2,64}$/.test(code) &&
+      current.name.endsWith(`[${code}]`)
+    )
+      return code;
+  }
+  return undefined;
+};
 export const publicError = (error: unknown, operationId: string): string =>
   `${error instanceof AppError && Object.hasOwn(messages, error.code) ? messages[error.code] : messages[diagnosticCode(error) === "INVALID_INPUT" ? "INVALID_INPUT" : "UNEXPECTED_ERROR"]}\nKód: ${diagnosticCode(error)}\nID operace: ${operationId}`;

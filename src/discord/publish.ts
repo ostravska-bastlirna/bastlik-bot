@@ -66,10 +66,21 @@ export const publishApproved = async ({
         signal: AbortSignal.timeout(15000),
       },
     );
-    if (!response.ok)
+    if (!response.ok) {
+      // Keep only the numeric Discord JSON error code (e.g. 50013 Missing Permissions).
+      const body: unknown = await response.json().catch(() => undefined);
+      const discordCode =
+        body &&
+        typeof body === "object" &&
+        "code" in body &&
+        typeof body.code === "number"
+          ? body.code
+          : undefined;
       throw Object.assign(new AppError("PUBLICATION_UNCERTAIN"), {
         status: response.status,
+        ...(discordCode !== undefined ? { discordCode } : {}),
       });
+    }
     const result = z
       .object({ id: z.string().regex(/^\d{17,20}$/) })
       .parse(await response.json());

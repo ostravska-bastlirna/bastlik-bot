@@ -1,11 +1,14 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { writeSync } from "node:fs";
 import { randomUUID } from "node:crypto";
-import { diagnosticCode } from "./errors.js";
+import { diagnosticCode, discordDiagnosticCode } from "./errors.js";
+import { reportToSentry } from "./sentry.js";
 export type LogEvent =
   | "application.starting"
   | "application.ready"
   | "application.failed"
+  | "startup.step"
+  | "commands.registered"
   | "operation.started"
   | "operation.completed"
   | "operation.failed"
@@ -18,6 +21,9 @@ export type LogEvent =
   | "dependency.failed"
   | "gateway.ready"
   | "gateway.failed"
+  | "gateway.disconnected"
+  | "gateway.reconnecting"
+  | "gateway.resumed"
   | "health.failed"
   | "shutdown.started"
   | "shutdown.completed"
@@ -32,6 +38,8 @@ export type LogMeta = {
   revision?: number;
   draftId?: string;
   messageId?: string;
+  step?: StartupStep;
+  closeCode?: number;
   phase?:
     | "startup"
     | "generation"
@@ -43,6 +51,8 @@ export type LogMeta = {
     | "response"
     | "health";
 };
+export type StartupStep =
+  "config" | "storage" | "model" | "commands" | "gateway" | "heartbeat";
 type LogEntry = {
   level: "info" | "warn" | "error";
   event: LogEvent;
@@ -50,7 +60,29 @@ type LogEntry = {
   error?: unknown;
   meta?: LogMeta;
 };
+/** Serialized log line: explicit safe fields only, shared by stderr and Sentry. */
+export type LogRecord = {
+  timestamp: string;
+  level: LogEntry["level"];
+  event: LogEvent;
+  operationId?: string;
+  code?: string;
+  causeCode?: string;
+  discordCode?: number | string;
+  fields?: string[];
+  status?: number;
+  meta?: Record<string, string | number>;
+};
 export type Logger = { write: (entry: LogEntry) => void };
+type Reporter = (record: LogRecord, error: unknown) => void;
+const steps = new Set<string>([
+  "config",
+  "storage",
+  "model",
+  "commands",
+  "gateway",
+  "heartbeat",
+]);
 const uuid =
   /^[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const phases = new Set([
@@ -72,6 +104,7 @@ export const createLogger = (
   sink: (line: string) => void = (line) => {
     writeSync(process.stderr.fd, line + "\n");
   },
+  report: Reporter = reportToSentry,
 ): Logger => ({
   write: (entry) => {
     const meta: Record<string, string | number> = {};
@@ -93,6 +126,19 @@ export const createLogger = (
       meta.messageId = entry.meta.messageId;
     if (entry.meta?.phase && phases.has(entry.meta.phase))
       meta.phase = entry.meta.phase;
+    if (entry.meta?.step && steps.has(entry.meta.step))
+      meta.step = entry.meta.step;
+    const closeCode = entry.meta?.closeCode;
+    if (
+      typeof closeCode === "number" &&
+      Number.isInteger(closeCode) &&
+      closeCode >= 1000 &&
+      closeCode <= 4999
+    )
+      meta.closeCode = closeCode;
+    const discordCode = entry.error
+      ? discordDiagnosticCode(entry.error)
+      : undefined;
     const status =
       entry.error && typeof entry.error === "object" && "status" in entry.error
         ? entry.error.status
@@ -128,13 +174,14 @@ export const createLogger = (
         ? diagnosticCode(entry.error.cause)
         : "UNEXPECTED_ERROR";
     const id = entry.operationId ?? context.getStore();
-    const record = {
+    const record: LogRecord = {
       timestamp: new Date().toISOString(),
       level: entry.level,
       event: entry.event,
       ...(id && uuid.test(id) ? { operationId: id } : {}),
       ...(entry.error ? { code: diagnosticCode(entry.error) } : {}),
       ...(causeCode !== "UNEXPECTED_ERROR" ? { causeCode } : {}),
+      ...(discordCode !== undefined ? { discordCode } : {}),
       ...(fields.length ? { fields } : {}),
       ...(typeof status === "number" &&
       Number.isInteger(status) &&
@@ -148,6 +195,11 @@ export const createLogger = (
       sink(JSON.stringify(record));
     } catch {
       /* Logging cannot change publication outcome. */
+    }
+    try {
+      report(record, entry.error);
+    } catch {
+      /* Error reporting cannot change application behavior. */
     }
   },
 });

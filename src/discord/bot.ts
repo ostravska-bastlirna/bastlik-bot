@@ -4,6 +4,7 @@ import {
   withOperation,
   silentLogger,
   type Logger,
+  type StartupStep,
 } from "../observability/logger.js";
 import { OperationLifecycle } from "../runtime/lifecycle.js";
 import {
@@ -47,12 +48,14 @@ type StartBotParams = {
   service: PollService;
   lifecycle?: OperationLifecycle;
   logger?: Logger;
+  onStep?: (step: StartupStep) => void;
 };
 export const startBot = async ({
   config,
   service,
   lifecycle = new OperationLifecycle(),
   logger = silentLogger,
+  onStep,
 }: StartBotParams): Promise<Client> => {
   const client = new Client({
     intents: [
@@ -407,7 +410,30 @@ export const startBot = async ({
       operationId: operationId(),
     }),
   );
+  client.on(Events.ShardDisconnect, (event) =>
+    logger.write({
+      level: "warn",
+      event: "gateway.disconnected",
+      operationId: operationId(),
+      meta: { closeCode: event.code },
+    }),
+  );
+  client.on(Events.ShardReconnecting, () =>
+    logger.write({
+      level: "info",
+      event: "gateway.reconnecting",
+      operationId: operationId(),
+    }),
+  );
+  client.on(Events.ShardResume, () =>
+    logger.write({
+      level: "info",
+      event: "gateway.resumed",
+      operationId: operationId(),
+    }),
+  );
   try {
+    onStep?.("commands");
     await new REST({ version: "10" })
       .setToken(config.token)
       .put(
@@ -417,6 +443,8 @@ export const startBot = async ({
         ),
         { body: commands.map((c) => c.toJSON()) },
       );
+    logger.write({ level: "info", event: "commands.registered" });
+    onStep?.("gateway");
     await client.login(config.token);
     return client;
   } catch (error) {

@@ -12,6 +12,8 @@ type ShutdownOptions = {
   stopTransport: () => void | Promise<void>;
   closeStore: () => void;
   forceExit?: (code: number) => void;
+  /** Bounded flush of queued error reports (2 s in production), run last. */
+  flushTelemetry?: () => Promise<void>;
 };
 export const createShutdown = ({
   lifecycle,
@@ -20,9 +22,21 @@ export const createShutdown = ({
   stopHeartbeat,
   stopTransport,
   closeStore,
-  forceExit = (code) => process.exit(code),
+  forceExit: exitProcess = (code) => process.exit(code),
+  flushTelemetry,
 }: ShutdownOptions): (() => Promise<void>) => {
   let stopping: Promise<void> | undefined;
+  const flush = async (): Promise<void> => {
+    try {
+      await flushTelemetry?.();
+    } catch {
+      /* Telemetry cannot block or fail shutdown. */
+    }
+  };
+  const forceExit = async (code: number): Promise<void> => {
+    await flush();
+    exitProcess(code);
+  };
   return () => {
     if (stopping) return stopping;
     const id = operationId();
@@ -47,7 +61,7 @@ export const createShutdown = ({
           });
           // Do not release the store lock while old operations might still be alive.
           // Process termination releases the OS lock; startup recovers uncertain sends.
-          forceExit(1);
+          await forceExit(1);
           return;
         }
         let cleanupTimer: ReturnType<typeof setTimeout> | undefined;
@@ -73,14 +87,15 @@ export const createShutdown = ({
             event: "shutdown.deadline",
             meta: { pendingOperations: lifecycle.pendingOperations },
           });
-          forceExit(1);
+          await forceExit(1);
           return;
         }
         closeStore();
         logger.write({ level: "info", event: "shutdown.completed" });
+        await flush();
       } catch (error) {
         logger.write({ level: "error", event: "shutdown.failed", error });
-        forceExit(1);
+        await forceExit(1);
       }
     });
     return stopping;

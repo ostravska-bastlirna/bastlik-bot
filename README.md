@@ -66,6 +66,20 @@ The complete Pi provider payload is checked against MODEL_CONTEXT_LENGTH, includ
 
 Operational logs are JSON lines on stderr, with event names, stable error codes, safe metadata and a correlated operationId. Discord errors include that same ID. Error messages/stacks, raw payloads, credentials, organizer instructions and voter information are never serialized into these logs. Pi sessions still contain sanitized workflow inputs/outputs and must remain protected separately.
 
+Discord failures add `discordCode`: the numeric Discord JSON error code (for example 50001 Missing Access, 50013 Missing Permissions) or the discord.js code (for example `TokenInvalid`, `DisallowedIntents`). Startup logs a `startup.step` event per step (`config`, `storage`, `model`, `commands`, `gateway`, `heartbeat`), and `application.failed` names the step that failed. Gateway disconnects (`gateway.disconnected` with its `closeCode`), reconnects and resumes are logged.
+
+### Error reporting (Sentry)
+
+Optional. Set these in the private env file:
+
+| Variable             | Purpose                                                                          |
+| -------------------- | -------------------------------------------------------------------------------- |
+| `SENTRY_DSN`         | Enables reporting. Empty or unset disables it, and `@sentry/node` is not loaded. |
+| `SENTRY_ENVIRONMENT` | Environment name, defaults to `NODE_ENV`.                                        |
+| `SENTRY_RELEASE`     | Optional release identifier, for example a commit SHA.                           |
+
+Warn and error log records are reported through the structured logger only, with the same safe fields as tags and context, a stable fingerprint (event, code, Discord code or status), and the original stack frames without the error message. Uncaught errors keep their stack but their message text is replaced. Requests, users, breadcrumbs, local variables, host names and PII are never sent; tracing is disabled. Shutdown flushes queued reports for up to 2 seconds, so startup failures arrive before the process exits.
+
 ## Development
 
 ```sh
